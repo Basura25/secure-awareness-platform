@@ -1,0 +1,584 @@
+/* ============================================
+   SECURITY AWARENESS HUB — Design System
+   ============================================ */
+
+/* ---- 1. VARIABLES (colors, spacing — එක තැනක) ---- */
+:root{
+  --bg:      #0b0f17;   /* page background (dark) */
+  --surface: #131a26;   /* cards background */
+  --surface2:#1a2333;   /* lighter cards */
+  --line:    rgba(255,255,255,.08);  /* borders */
+
+  --text:    #eef2f8;   /* main text */
+  --muted:   #8b97a8;   /* faded text */
+
+  --brand:   #3ddc97;   /* main green (security) */
+  --brand2:  #38bdf8;   /* cyan accent */
+  --danger:  #ff5a65;   /* red — threats */
+  --warn:    #ffb84d;   /* amber — caution */
+
+  --radius:  16px;      /* rounded corners */
+  --maxw:    1140px;    /* max content width */
+}
+
+/* ---- 2. RESET (browser defaults අයින් කරනවා) ---- */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;   /* width එකට padding ඇතුළත් වෙනවා */
+}
+
+/* ---- 3. BASE (body එකේ මූලික look එක) ---- */
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter', sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---- 4. HEADINGS (Space Grotesk font එකෙන්) ---- */
+h1,h2,h3{
+  font-family:'Space Grotesk', sans-serif;
+  line-height:1.2;
+  font-weight:700;
+}
+
+/* ---- 5. HELPER — මැද්දට align කරන container එකක් ---- */
+.container{
+  max-width:var(--maxw);
+  margin:0 auto;       /* මැද්දට */
+  padding:0 24px;
+}
+
+/* ---- 6. TEST — දැනට h1 එක ලස්සන කරමු ---- */
+h1{
+  font-size:48px;
+  padding-top:60px;
+  background:linear-gradient(135deg, var(--brand), var(--brand2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;    /* gradient එක text එකට */
+}
+p{ color:var(--muted); padding-top:12px; }
+
+.site-header{
+    position:sticky;
+    top:0;
+    z-index: 50;
+    background:rgba(11,15,23,.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+}
+
+.nav{
+  display:flex;                    /* ← Flexbox ON */
+  align-items:center;              /* උඩ-යට මැද්දට */
+  justify-content:space-between;   /* ← වම-දකුණ දෙපැත්තට තල්ලු */
+  height:72px;
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color:var(--text);
+}
+
+.logo-mark{ font-size:26px; }
+.logo-text{
+  font-family:'Space Grotesk', sans-serif;
+  font-size:22px;
+  font-weight:500;
+}
+
+.logo-text b{ color:var(--brand); }   /* "Hub" එක green */
+
+/* ---- NAV LINKS ---- */
+.nav-links{
+  display:flex;
+  gap:28px;                        /* links අතර හිඩැස */
+}
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  font-size:15px;
+  font-weight:500;
+  transition:color .2s;            /* hover එකේදී මෘදුව වෙනස් */
+}
+.nav-links a:hover{ color:var(--text); }
+.nav-links a.active{ color:var(--brand); }
+
+/* ---- HERO ---- */
+.hero{
+  padding:90px 0 70px;             /* උඩ-යට හිඩැස */
+  position:relative;
+  overflow:hidden;
+}
+/* පිටුපස මෘදු glow එකක් */
+.hero::before{
+  content:"";
+  position:absolute;
+  top:-120px; left:50%;
+  transform:translateX(-50%);
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(61,220,151,.15), transparent 60%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;               /* glow එකට උඩින් */
+  text-align:center;
+}
+
+/* badge (පොඩි pill එක) */
+.badge{
+  display:inline-block;
+  background:var(--surface2);
+  border:1px solid var(--line);
+  color:var(--brand);
+  font-size:14px;
+  font-weight:500;
+  padding:8px 18px;
+  border-radius:50px;
+  margin-bottom:26px;
+}
+
+.hero h1{
+  font-size:clamp(40px, 7vw, 68px);   /* screen size අනුව auto වෙනස් */
+  letter-spacing:-1px;
+}
+.grad{
+  background:linear-gradient(135deg, var(--brand), var(--brand2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-sub{
+  color:var(--muted);
+  font-size:19px;
+  max-width:620px;
+  margin:22px auto 0;              /* මැද්දට */
+}
+
+/* ---- BUTTONS ---- */
+.hero-actions{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:36px;
+}
+.btn{
+  display:inline-block;
+  padding:15px 30px;
+  border-radius:12px;
+  font-weight:600;
+  font-size:16px;
+  text-decoration:none;
+  cursor:pointer;
+  transition:transform .2s, box-shadow .2s;
+}
+.btn:hover{ transform:translateY(-3px); }   /* උඩට ඔසවනවා */
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--brand), var(--brand2));
+  color:#06231a;
+  box-shadow:0 10px 30px -8px rgba(61,220,151,.5);
+}
+.btn-ghost{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line);
+}
+.btn-ghost:hover{ border-color:var(--brand); color:var(--brand); }
+
+/* ---- HERO STATS ---- */
+.hero-stats{
+  display:flex;
+  justify-content:center;
+  gap:50px;
+  margin-top:60px;
+  flex-wrap:wrap;                  /* පොඩි screen වල පහළට */
+}
+.stat{ text-align:center; }
+.stat b{
+  display:block;
+  font-family:'Space Grotesk', sans-serif;
+  font-size:34px;
+  color:var(--brand);
+}
+.stat span{
+  color:var(--muted);
+  font-size:14px;
+}
+/* ---- SECTION (reusable) ---- */
+.section{ padding:80px 0; }
+
+.section-head{
+  text-align:center;
+  max-width:600px;
+  margin:0 auto 50px;              /* මැද්දට + යටින් හිඩැස */
+}
+.eyebrow{
+  color:var(--brand);
+  font-size:14px;
+  font-weight:600;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.section-head h2{
+  font-size:clamp(30px, 5vw, 44px);
+  margin:12px 0;
+}
+.section-head p{ color:var(--muted); font-size:17px; }
+
+/* ---- TOPIC GRID (CSS Grid) ---- */
+.topic-grid{
+  display:grid;                               /* ← Grid ON */
+  grid-template-columns:repeat(3, 1fr);       /* 3 columns, එක හා සමාන */
+  gap:22px;                                    /* cards අතර හිඩැස */
+}
+
+/* ---- TOPIC CARD ---- */
+.topic-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:30px;
+  text-decoration:none;
+  color:var(--text);
+  transition:transform .25s, border-color .25s, box-shadow .25s;
+  position:relative;
+  overflow:hidden;
+}
+/* උඩ green line එකක් (hover එකේදී පෙනෙනවා) */
+.topic-card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:100%; height:3px;
+  background:linear-gradient(90deg, var(--brand), var(--brand2));
+  transform:scaleX(0);               /* මුලදී නැහැ */
+  transform-origin:left;
+  transition:transform .3s;
+}
+.topic-card:hover{
+  transform:translateY(-6px);        /* උඩට ඔසවනවා */
+  border-color:rgba(61,220,151,.4);
+  box-shadow:0 20px 40px -20px rgba(0,0,0,.6);
+}
+.topic-card:hover::before{ transform:scaleX(1); }   /* line එක දිග හැරෙනවා */
+
+.t-icon{
+  font-size:38px;
+  margin-bottom:16px;
+}
+.topic-card h3{ font-size:20px; margin-bottom:10px; }
+.topic-card p{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:18px;
+}
+.t-tag{
+  display:inline-block;
+  background:var(--surface2);
+  color:var(--muted);
+  font-size:13px;
+  padding:5px 12px;
+  border-radius:50px;
+}
+
+/* ---- RESPONSIVE (පොඩි screens) ---- */
+@media(max-width:900px){
+  .topic-grid{ grid-template-columns:repeat(2, 1fr); }  /* 2 columns */
+}
+@media(max-width:600px){
+  .topic-grid{ grid-template-columns:1fr; }             /* 1 column */
+}
+
+/* ---- TOPIC HERO (inner pages) ---- */
+.topic-hero{
+  padding:50px 0 40px;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(500px 200px at 20% 0%, rgba(56,189,248,.1), transparent 70%);
+}
+.back-link{
+  color:var(--muted);
+  text-decoration:none;
+  font-size:14px;
+  display:inline-block;
+  margin-bottom:18px;
+  transition:color .2s;
+}
+.back-link:hover{ color:var(--brand); }
+.topic-hero h1{ font-size:clamp(32px, 5vw, 48px); margin:16px 0 10px; }
+
+/* ---- CONTENT ---- */
+.narrow{ max-width:760px; }          /* කියවන්න පටු column එකක් */
+.content-h2{
+  font-size:26px;
+  margin:40px 0 16px;
+}
+.content-p{
+  color:var(--muted);
+  font-size:17px;
+  margin-bottom:10px;
+}
+code{
+  background:var(--surface2);
+  color:var(--brand);
+  padding:2px 7px;
+  border-radius:6px;
+  font-size:14px;
+}
+
+/* ---- FLAG LIST ---- */
+.flag-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;             /* අයිතම එකිනෙක යට */
+  gap:14px;
+  margin-top:10px;
+}
+.flag-list li{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--danger);   /* වම් පැත්තේ රතු ඉරක් */
+  border-radius:10px;
+  padding:16px 20px;
+  color:var(--muted);
+  font-size:15px;
+}
+.flag-list li b{ color:var(--text); }
+
+/* ---- CALLOUT (tip box) ---- */
+.callout{
+  display:flex;
+  gap:16px;
+  background:rgba(61,220,151,.08);
+  border:1px solid rgba(61,220,151,.3);
+  border-radius:14px;
+  padding:22px 24px;
+  margin-top:30px;
+}
+.callout-icon{ font-size:26px; }
+.callout b{ color:var(--text); }
+.callout div{ color:var(--muted); font-size:15px; }
+
+/* ---- SPOT THE PHISH ---- */
+.score-bar{
+  color:var(--muted);
+  font-size:15px;
+  margin-bottom:16px;
+}
+.score-bar b{ color:var(--brand); font-size:18px; }
+
+.email{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px 24px;
+}
+.email-row{
+  font-size:15px;
+  padding:6px 0;
+  border-bottom:1px solid var(--line);
+}
+.email-k{ color:var(--muted); display:inline-block; width:72px; }
+.email-body{
+  padding-top:16px;
+  color:var(--text);
+  font-size:15px;
+  line-height:1.7;
+}
+
+.game-actions{
+  display:flex;
+  gap:14px;
+  margin-top:20px;
+}
+.btn-safe:hover{ border-color:var(--brand); color:var(--brand); }
+.btn-phish:hover{ border-color:var(--danger); color:var(--danger); }
+
+.feedback{
+  display:none;
+  margin-top:20px;
+  padding:18px 22px;
+  border-radius:12px;
+  font-size:15px;
+  color:var(--muted);
+}
+.feedback b{ color:var(--text); }
+.feedback.good{ background:rgba(61,220,151,.1); border:1px solid rgba(61,220,151,.4); }
+.feedback.bad{ background:rgba(255,90,101,.1); border:1px solid rgba(255,90,101,.4); }
+.feedback.good b{ color:var(--brand); }
+.feedback.bad b{ color:var(--danger); }
+
+#nextBtn{ margin-top:20px; }
+
+/* ---- CTA BAND ---- */
+.cta-band{
+  text-align:center;
+  background:linear-gradient(135deg, rgba(61,220,151,.12), rgba(56,189,248,.08));
+  border:1px solid rgba(61,220,151,.3);
+  border-radius:24px;
+  padding:60px 30px;
+}
+.cta-band h2{ font-size:clamp(26px, 4vw, 38px); margin-bottom:12px; }
+.cta-band p{ color:var(--muted); font-size:17px; margin-bottom:28px; }
+
+/* ---- FOOTER ---- */
+.site-footer{
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  padding:50px 0 40px;
+  margin-top:40px;
+}
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:30px;
+  flex-wrap:wrap;
+}
+.footer-brand{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.footer-brand p{
+  width:100%;
+  color:var(--muted);
+  font-size:14px;
+  margin-top:6px;
+}
+.footer-note{ text-align:right; }
+.footer-note p{ color:var(--muted); font-size:14px; }
+.footer-note b{ color:var(--brand); }
+
+@media(max-width:600px){
+  .footer-inner{ flex-direction:column; }
+  .footer-note{ text-align:left; }
+}
+
+/* ---- INFO CARD (non-clickable, type cards) ---- */
+.info-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px;
+  transition:border-color .25s, transform .25s;
+}
+.info-card:hover{ border-color:rgba(61,220,151,.4); transform:translateY(-4px); }
+.info-card h3{ font-size:19px; margin-bottom:8px; }
+.info-card p{ color:var(--muted); font-size:14px; }
+
+/* ---- IMPACT GRID (2 columns) ---- */
+.impact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+.impact{
+  border-radius:var(--radius);
+  padding:28px;
+  border:1px solid var(--line);
+}
+.impact.internal{ background:rgba(56,189,248,.07); border-color:rgba(56,189,248,.3); }
+.impact.external{ background:rgba(255,90,101,.07); border-color:rgba(255,90,101,.3); }
+.impact h3{ font-size:20px; margin-bottom:16px; }
+.impact ul{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.impact li{
+  color:var(--muted);
+  font-size:15px;
+  padding-left:22px;
+  position:relative;
+}
+.impact li::before{          /* හැම line එකකම ඉදිරියෙන් dot එකක් */
+  content:"▸";
+  position:absolute;
+  left:0;
+  color:var(--brand);
+}
+
+@media(max-width:700px){
+  .impact-grid{ grid-template-columns:1fr; }   /* phone එකේ යටින් යට */
+}
+
+/* ---- QUIZ ---- */
+.progress{
+  height:8px;
+  background:var(--surface2);
+  border-radius:50px;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg, var(--brand), var(--brand2));
+  transition:width .4s;              /* smooth fill */
+}
+.q-count{ color:var(--muted); font-size:14px; margin-bottom:18px; }
+.q-count b{ color:var(--brand); }
+.q-text{ font-size:24px; margin-bottom:24px; }
+
+.options{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.option{
+  text-align:left;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:16px 20px;
+  color:var(--text);
+  font-size:16px;
+  font-family:inherit;
+  cursor:pointer;
+  transition:border-color .2s, background .2s;
+}
+.option:hover{ border-color:var(--brand); }
+.option.correct{ border-color:var(--brand); background:rgba(61,220,151,.12); }
+.option.wrong{ border-color:var(--danger); background:rgba(255,90,101,.12); }
+
+/* ---- RESULTS ---- */
+.result-emoji{ font-size:70px; margin-bottom:10px; }
+.result-score{ font-size:22px; color:var(--muted); margin:14px 0; }
+.result-score b{ color:var(--brand); font-size:28px; }
+.result-msg{ color:var(--muted); font-size:16px; max-width:420px; margin:0 auto 28px; }
+
+/* ---- TIP LIST (green — positive tips) ---- */
+.tip-list{
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  margin-top:10px;
+}
+.tip-list li{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:3px solid var(--brand);   /* වම green ඉර (positive) */
+  border-radius:10px;
+  padding:16px 20px;
+  color:var(--muted);
+  font-size:15px;
+}
+.tip-list li b{ color:var(--text); }
+
+/* ---- "Best" pill ---- */
+.pill-best{
+  font-size:11px;
+  font-weight:600;
+  background:var(--brand);
+  color:#06231a;
+  padding:3px 10px;
+  border-radius:50px;
+  margin-left:6px;
+  vertical-align:middle;
+}

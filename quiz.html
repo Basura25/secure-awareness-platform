@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — Security Awareness Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">🛡️</span>
+        <span class="logo-text">Security<b>Hub</b></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="topics.html">Topics</a>
+        <a href="quiz.html" class="active">Quiz</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="topic-hero">
+    <div class="container">
+      <a href="index.html" class="back-link">← Home</a>
+      <span class="badge">🏆 Knowledge Check</span>
+      <h1>Security Awareness Quiz</h1>
+      <p class="hero-sub">Test what you've learned. Pick the best answer for each question.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+
+      <!-- QUIZ (questions appear here) -->
+      <div id="quizBox">
+        <!-- progress bar -->
+        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="q-count">Question <b id="qNow">1</b> of <span id="qTotal">0</span></div>
+
+        <h2 class="q-text" id="qText"></h2>
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="qFeedback"></div>
+        <button class="btn btn-primary" id="qNext" style="display:none;margin-top:20px">Next →</button>
+      </div>
+
+      <!-- RESULTS (hidden until finished) -->
+      <div id="resultBox" style="display:none;text-align:center">
+        <div class="result-emoji" id="rEmoji">🎉</div>
+        <h2 id="rTitle">Well done!</h2>
+        <p class="result-score">You scored <b id="rScore">0</b> / <span id="rTotal">0</span></p>
+        <p class="result-msg" id="rMsg"></p>
+        <button class="btn btn-primary" id="retryBtn">↻ Try again</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">🛡️</span>
+        <span class="logo-text">Security<b>Hub</b></span>
+        <p>Building a human firewall, one lesson at a time.</p>
+      </div>
+      <div class="footer-note">
+        <p>Security Awareness Hub · For training purposes</p>
+        <p>Built with 💚 by <b>Nexora</b></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

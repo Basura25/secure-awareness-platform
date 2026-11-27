@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing — Security Awareness Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- එකම header එක (index එකෙන් copy කරපු) -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="logo">
+        <span class="logo-mark">🛡️</span>
+        <span class="logo-text">Security<b>Hub</b></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#topics" class="active">Topics</a>
+        <a href="index.html#quiz">Quiz</a>
+        <a href="index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Topic hero -->
+  <section class="topic-hero">
+    <div class="container">
+      <a href="index.html#topics" class="back-link">← All topics</a>
+      <span class="badge">🎣 Topic 01</span>
+      <h1>Phishing Emails & Links</h1>
+      <p class="hero-sub">Phishing is the #1 way attackers get in. Learn the warning signs so one email can't compromise your whole organisation.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section">
+    <div class="container narrow">
+
+      <h2 class="content-h2">What is phishing?</h2>
+      <p class="content-p">
+        Phishing is a scam where an attacker pretends to be someone you trust —
+        a bank, a boss, a delivery service — to trick you into clicking a link,
+        opening a file, or handing over passwords. It usually arrives by email,
+        but also by SMS (“smishing”) and phone calls (“vishing”).
+      </p>
+
+      <h2 class="content-h2">🚩 7 red flags to spot</h2>
+      <ul class="flag-list">
+        <li><b>Urgent or threatening tone.</b> “Your account will be closed in 24 hours!” Pressure makes you act before you think.</li>
+        <li><b>Mismatched sender address.</b> The name says “PayPal” but the email is <code>support@pay-pal-secure.co</code>.</li>
+        <li><b>Suspicious links.</b> Hover before clicking — the real URL may differ from the text shown.</li>
+        <li><b>Unexpected attachments.</b> Invoices or “documents” you never asked for can carry malware.</li>
+        <li><b>Generic greetings.</b> “Dear Customer” instead of your name.</li>
+        <li><b>Requests for credentials.</b> No real company emails you asking for your password.</li>
+        <li><b>Spelling & grammar mistakes.</b> Odd phrasing is a classic giveaway.</li>
+      </ul>
+
+      <div class="callout">
+        <div class="callout-icon">💡</div>
+        <div>
+          <b>Golden rule:</b> When in doubt, don’t click. Verify through a separate,
+          trusted channel — type the website address yourself, or call the company
+          using a number you already know.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Spot the Phish game -->
+<section class="section" id="game">
+  <div class="container narrow">
+    <div class="section-head" style="text-align:left;margin-bottom:24px">
+      <span class="eyebrow">Practice</span>
+      <h2>Spot the Phish</h2>
+      <p>Read each email. Is it safe or a phishing attempt?</p>
+    </div>
+
+    <div class="score-bar">
+      Score: <b id="score">0</b> / <span id="total">0</span>
+    </div>
+
+    <!-- Email mockup -->
+    <div class="email" id="emailBox">
+      <div class="email-row"><span class="email-k">From:</span> <span id="eFrom"></span></div>
+      <div class="email-row"><span class="email-k">Subject:</span> <span id="eSubject"></span></div>
+      <div class="email-body" id="eBody"></div>
+    </div>
+
+    <!-- Answer buttons -->
+    <div class="game-actions" id="answers">
+      <button class="btn btn-ghost btn-safe" data-phish="false">✅ Looks Safe</button>
+      <button class="btn btn-ghost btn-phish" data-phish="true">🚩 It's Phishing</button>
+    </div>
+
+    <!-- Feedback (මුලදී hidden) -->
+    <div class="feedback" id="feedback"></div>
+
+    <button class="btn btn-primary" id="nextBtn" style="display:none">Next email →</button>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark">🛡️</span>
+      <span class="logo-text">Security<b>Hub</b></span>
+      <p>Building a human firewall, one lesson at a time.</p>
+    </div>
+    <div class="footer-note">
+      <p>Security Awareness Hub · For training purposes</p>
+      <p>Built with 💚 by <b>Nexora</b></p>
+    </div>
+  </div>
+</footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
